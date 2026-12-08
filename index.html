@@ -172,16 +172,53 @@
 #mrp .tl th,#mrp .tl td{border:1px solid var(--bd);padding:0;min-width:24px;text-align:center;font-weight:500}
 #mrp .tl th:first-child,#mrp .tl td:first-child{position:sticky;left:0;z-index:1;background:var(--bg);min-width:96px;padding:4px 6px;text-align:left}
 #mrp .tl td.tc{height:28px;cursor:pointer}
+
+/* ===== Loading: splash, progress bar, spinner tombol; tombol instal ===== */
+#mrp-splash{position:absolute;inset:0;z-index:50;display:grid;place-items:center;background:linear-gradient(160deg,#fff 40%,#d9f1ef);transition:opacity .45s,visibility .45s;animation:mrpoff .01s 12s forwards}
+#mrp.dark #mrp-splash{background:linear-gradient(160deg,#0b1220 40%,#0f2a35)}
+#mrp-splash.off{opacity:0;visibility:hidden}
+@keyframes mrpoff{to{opacity:0;visibility:hidden}}
+#mrp .spl{display:grid;justify-items:center;gap:12px}
+#mrp .spb{width:200px;animation:mrpbob .45s ease-in-out infinite alternate}
+#mrp .spr{width:240px;height:4px;margin-top:-14px;border-radius:4px;background:repeating-linear-gradient(90deg,#94a3b8 0 22px,transparent 22px 44px);animation:mrpdash2 .5s linear infinite}
+#mrp .spt{font-weight:800;font-size:22px;letter-spacing:-.01em;color:var(--pr)}#mrp .spt b{color:var(--ac)}
+#mrp .spp{width:180px;height:4px;border-radius:4px;background:var(--bd);overflow:hidden;position:relative}
+#mrp .spp i{position:absolute;top:0;bottom:0;left:-40%;width:40%;border-radius:4px;background:linear-gradient(90deg,#0f9b93,#f25c3f);animation:mrpind 1s ease-in-out infinite}
+#mrp-bar{position:absolute;top:0;left:0;right:0;height:3px;z-index:60;opacity:0;transition:opacity .2s;overflow:hidden;pointer-events:none}
+#mrp-bar.on{opacity:1}
+#mrp-bar::before{content:'';position:absolute;top:0;bottom:0;left:-40%;width:40%;border-radius:3px;background:linear-gradient(90deg,#0f9b93,#f25c3f);animation:mrpind 1s ease-in-out infinite}
+@keyframes mrpind{to{left:100%}}@keyframes mrpdash2{to{background-position-x:-44px}}
+#mrp .btn.spin{position:relative;color:transparent!important;pointer-events:none}
+#mrp .btn.spin::after{content:'';position:absolute;inset:0;margin:auto;width:16px;height:16px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:mrpspin .7s linear infinite}
+#mrp .btn.ins{display:inline-flex;align-items:center;gap:4px}
+@media(max-width:600px){#mrp .btn.ins{display:none!important}}
+@media(prefers-reduced-motion:reduce){#mrp .spb,#mrp .spr,#mrp .spp i,#mrp-bar::before{animation:none}}
 </style>
-<div id="mrp"><div id="app"></div><div id="tt"></div></div>
+<div id="mrp"><div id="mrp-bar"></div><div id="mrp-splash"><div class="spl"><svg class="spb" viewBox="0 0 240 140" aria-hidden="true"><g class="wh"><circle cx="55" cy="100" r="22" fill="#fff" stroke="#0f172a" stroke-width="7"/><path d="M55 80v40M35 100h40M41 86l28 28M69 86l-28 28" stroke="#94a3b8" stroke-width="2"/></g><g class="wh"><circle cx="190" cy="100" r="22" fill="#fff" stroke="#0f172a" stroke-width="7"/><path d="M190 80v40M170 100h40M176 86l28 28M204 86l-28 28" stroke="#94a3b8" stroke-width="2"/></g><path d="M42 96Q44 70 72 68L132 70L152 96Z" fill="#0f9b93"/><rect x="120" y="90" width="44" height="8" rx="4" fill="#0b7f79"/><rect x="62" y="56" width="66" height="12" rx="6" fill="#0f172a"/><path d="M150 98L172 54M164 50h18" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/><circle cx="184" cy="60" r="5" fill="#fde047"/><path d="M96 56L112 34L166 50" stroke="#f25c3f" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="116" cy="20" r="11" fill="#f25c3f"/></svg><div class="spr"></div><div class="spt">Motor<b>Rental</b>Pro</div><div class="spp"><i></i></div></div></div><div id="app"></div><div id="tt"></div></div>
 <script type="module">
 // KONFIGURASI APLIKASI
 const IS_PREVIEW = false; // Ubah menjadi false SAAT DEPLOY agar mode preview & data dummy hilang dan terhubung 100% ke Supabase
 const SUPABASE_URL = "https://fgjwfhkujzcklqlhaqzf.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_8FZ8-HXzbi7xyBVP9aGczQ_E2j0UoYc";
+const ENABLE_SW = false; // true hanya bila file sw.js ada di hosting yang sama (lihat paket PWA)
 
 const $=(s,e=document)=>e.querySelector(s),R=$('#mrp'),A=$('#app');
 const ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{}};
+// ===== Loading (splash + progress bar) & PWA =====
+const T0=Date.now();let DEFER=null,busyN=0;
+const bar=d=>{busyN=Math.max(0,busyN+d);$('#mrp-bar')?.classList.toggle('on',busyN>0)};
+const hideSplash=()=>{setTimeout(()=>{const x=$('#mrp-splash');if(!x)return;x.classList.add('off');setTimeout(()=>x.remove(),600)},Math.max(0,800-(Date.now()-T0)))};
+setTimeout(hideSplash,9000);
+{const cn=ls('mrp_cn');if(cn)$('.spt').textContent=cn}
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const mkIcon=n=>{const c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,n,n);gr.addColorStop(0,'#0f9b93');gr.addColorStop(1,'#0b7f79');g.fillStyle=gr;g.beginPath();g.roundRect?g.roundRect(0,0,n,n,n*.22):g.rect(0,0,n,n);g.fill();
+g.fillStyle='#fff';g.font='800 '+n*.52+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('M',n/2,n*.54);g.fillStyle='#f25c3f';g.beginPath();g.arc(n*.77,n*.75,n*.07,0,7);g.fill();return c.toDataURL('image/png')};
+try{const i1=mkIcon(192),i2=mkIcon(512),add=(t,a)=>{const e=document.createElement(t);Object.assign(e,a);document.head.append(e)};
+if(!document.querySelector('link[rel=manifest]'))add('link',{rel:'manifest',href:'data:application/manifest+json,'+encodeURIComponent(JSON.stringify({name:'Motor Rental Pro',short_name:'MotorRental',description:'Aplikasi rental motor',start_url:location.href.split('#')[0],scope:location.origin+'/',display:'standalone',background_color:'#ffffff',theme_color:'#0f9b93',icons:[{src:i1,sizes:'192x192',type:'image/png',purpose:'any'},{src:i2,sizes:'512x512',type:'image/png',purpose:'any'}]}))});
+add('link',{rel:'apple-touch-icon',href:i1});add('meta',{name:'theme-color',content:'#0f9b93'});add('meta',{name:'mobile-web-app-capable',content:'yes'});add('meta',{name:'apple-mobile-web-app-capable',content:'yes'});add('meta',{name:'apple-mobile-web-app-title',content:'Motor Rental'});
+if(ENABLE_SW&&'serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch{}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFER=e});
+addEventListener('appinstalled',()=>{DEFER=null;document.querySelectorAll('#mrp .ins').forEach(x=>x.remove())});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rp=n=>'Rp '+Number(n||0).toLocaleString('id-ID');
 const K=s=>Object.fromEntries(s.split('|').map(x=>x.split('=')));
@@ -195,6 +232,7 @@ Object.assign(D.id,K(`g_renter=Penyewa|g_idle=Tidak sedang disewa|g_policy=Lokas
 Object.assign(D.id,K(`as_staff=Staf|as_cust=Penyewa|username=Username|cust_hint=Akun penyewa dibuat oleh admin atau kasir saat Anda menyewa. Tanyakan username dan kata sandi ke petugas.|demo_t=MODE DEMO: coba tanpa data nyata|qr=Masuk sebagai Penyewa (demo)|hello=Halo|no_active=Tidak ada sewa aktif saat ini.|history=Riwayat sewa|ret_by=Batas pengembalian|share_t=Bagikan lokasi ponsel|share_d=Jika diaktifkan, admin dapat melihat lokasi ponsel Anda hanya selama sewa aktif. Anda bisa berhenti kapan saja. Berbagi berhenti dan titik lokasi dihapus otomatis setelah motor dikembalikan. Biarkan halaman ini terbuka saat berkendara.|share_on=Mulai bagikan lokasi|share_off=Berhenti bagikan|share_live=Lokasi sedang dibagikan|share_last=Terakhir terkirim|share_acc=akurasi|geo_na=Perangkat tidak mendukung lokasi.|geo_denied=Izin lokasi ditolak. Aktifkan izin lokasi di browser.|geo_fail=Lokasi tidak dapat dibaca.|help_wa=Hubungi admin|acct=Akun|acct_on=Ada akun|acct_set=Akun penyewa|demo_set=Aktifkan mode demo (tombol masuk demo tampil di halaman login)|g_src=Sumber|g_src_tracker=Alat GPS|g_src_phone=Ponsel penyewa|g_tip=Belum punya alat GPS? Buat akun penyewa di menu Pelanggan. Penyewa dapat membagikan lokasi ponselnya dari portal selama sewa aktif.|e_LOGIN_GAGAL=Username atau kata sandi salah.|e_TERLALU_BANYAK_PERCOBAAN=Terlalu banyak percobaan. Coba lagi 15 menit lagi.|e_SESI_TIDAK_VALID=Sesi berakhir. Silakan masuk lagi.|e_TIDAK_ADA_SEWA_AKTIF=Tidak ada sewa aktif.|e_USERNAME_SUDAH_ADA=Username sudah dipakai.|e_DATA_TIDAK_VALID=Username minimal 4 karakter dan kata sandi minimal 6 karakter.`));Object.assign(D.en,K(`as_staff=Staff|as_cust=Renter|username=Username|cust_hint=Renter accounts are created by the admin or cashier when you rent. Ask staff for your username and password.|demo_t=DEMO MODE: try without real data|qr=Sign in as Renter (demo)|hello=Hello|no_active=No active rental right now.|history=Rental history|ret_by=Return by|share_t=Share phone location|share_d=When enabled, the admin can see your phone location only while your rental is active. You can stop anytime. Sharing stops and location points are deleted automatically after the bike is returned. Keep this page open while riding.|share_on=Start sharing location|share_off=Stop sharing|share_live=Location is being shared|share_last=Last sent|share_acc=accuracy|geo_na=This device does not support location.|geo_denied=Location permission denied. Enable location permission in your browser.|geo_fail=Location could not be read.|help_wa=Contact admin|acct=Account|acct_on=Has account|acct_set=Renter account|demo_set=Enable demo mode (demo sign-in buttons appear on the login page)|g_src=Source|g_src_tracker=GPS device|g_src_phone=Renter phone|g_tip=No GPS device yet? Create a renter account in the Customers menu. Renters can share their phone location from the portal while the rental is active.|e_LOGIN_GAGAL=Wrong username or password.|e_TERLALU_BANYAK_PERCOBAAN=Too many attempts. Try again in 15 minutes.|e_SESI_TIDAK_VALID=Session expired. Please sign in again.|e_TIDAK_ADA_SEWA_AKTIF=No active rental.|e_USERNAME_SUDAH_ADA=Username is already taken.|e_DATA_TIDAK_VALID=Username min. 4 characters and password min. 6 characters.`));
 Object.assign(D.id,K(`nofn=Fungsi database '%' belum terpasang. Jalankan file SQL tambahan terbaru di Supabase SQL Editor, lalu jalankan: notify pgrst, 'reload schema';|noperm=Tabel atau izin database '%' belum siap. Jalankan file SQL tambahan terbaru di Supabase SQL Editor.`));Object.assign(D.en,K(`nofn=Database function '%' is not installed. Run the latest extra SQL file in Supabase SQL Editor, then run: notify pgrst, 'reload schema';|noperm=Database table or permission '%' is not ready. Run the latest extra SQL file in Supabase SQL Editor.`));
 Object.assign(D.id,K(`share_wait=Menunggu pengiriman lokasi pertama...`));Object.assign(D.en,K(`share_wait=Waiting for the first location to be sent...`));
+Object.assign(D.id,K(`inst=Instal aplikasi|inst_t=Instal aplikasi|inst_and=Android (Chrome): buka menu ⋮ lalu pilih Instal aplikasi atau Tambahkan ke layar utama. Komputer (Chrome/Edge): klik ikon instal di kanan bilah alamat, atau menu ⋮ lalu Instal Motor Rental Pro.|inst_ios=iPhone/iPad (Safari): ketuk tombol Bagikan, lalu pilih Tambah ke Layar Utama.`));Object.assign(D.en,K(`inst=Install app|inst_t=Install app|inst_and=Android (Chrome): open the ⋮ menu, then choose Install app or Add to Home screen. Desktop (Chrome/Edge): click the install icon at the right of the address bar, or the ⋮ menu then Install Motor Rental Pro.|inst_ios=iPhone/iPad (Safari): tap the Share button, then choose Add to Home Screen.`));
 const S={lang:ls('mrp_l')||'id',view:'dashboard',d:{},p:null,reg:0};
 const tr=k=>D[S.lang][k]??k;
 const emsg=e=>{const m=e.message||String(e),f=m.match(/find the function public\.(\w+)/),t=m.match(/permission denied for (?:table|function) (\w+)/)||m.match(/find the table 'public\.(\w+)'/)||m.match(/relation "?(?:public\.)?(\w+)"? does not exist/);
@@ -207,6 +245,7 @@ const IC={dash:'<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" h
 const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
 
 // ===== DATA: preview (memori lokal) vs produksi (Supabase) =====
+{const f0=window.fetch;if(f0)window.fetch=function(...a){const u=String(a[0]&&a[0].url||a[0]||''),t=u.startsWith(SUPABASE_URL);if(t)bar(1);return f0.apply(this,a).finally(()=>{if(t)bar(-1)})}}
 let sb=null;
 if(!IS_PREVIEW){const{createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm');sb=createClient(SUPABASE_URL,SUPABASE_ANON_KEY)}
 const uid=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random());
@@ -265,7 +304,7 @@ if(o.est){const u=()=>{$('#est',el).textContent=rp(o.est(get()))};fm.oninput=u;f
 fm.onsubmit=async e=>{e.preventDefault();const d=get();
 for(const[n,l]of fields)if(o.req?.includes(n)&&!String(d[n]??'').trim())return toast(tr('req')+tr(l),1);
 const er=o.vd?.(d);if(er)return toast(tr('e_'+er),1);
-try{await ok(d);el.remove();toast(tr('saved'));render()}catch(x){toast(emsg(x),1)}};
+const b2=$('.btn.ac',fm);b2.classList.add('spin');try{await ok(d);el.remove();toast(tr('saved'));render()}catch(x){b2.classList.remove('spin');toast(emsg(x),1)}};
 el.onclick=e=>{if(e.target===el||e.target.dataset.a==='x')el.remove()};
 A.append(el)}
 const tbl=(h,rows)=>rows.length?`<div class="card tw"><table><thead><tr>${h.map(x=>`<th>${tr(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<div class="card" style="text-align:center;color:var(--mu)">${tr('none')}</div>`;
@@ -294,17 +333,17 @@ rentals(){const{customers:c,motorcycles:m}=S.d,ad=S.p.role==='admin';return head
 return[esc(r.trx_no),esc(cu?.full_name),esc(mo?.plate_number),`${fd(r.start_at)} → ${fd(r.end_at)}`,rp(r.total_amount),rp(r.paid_amount),rp(r.total_amount-r.paid_amount),bd(lt?'late':r.status)+' '+bd(r.payment_status),(r.status==='booking'?bt('rGo',r.id,'do_start'):'')+(r.status==='aktif'?bt('rBack',r.id,'do_return'):'')+(ad&&['booking','aktif'].includes(r.status)?' '+bt('rCx',r.id,'do_cancel','dg'):'')]}))},
 users(){return tbl(['full_name','email','role','status',''],S.d.profiles.map(p=>[esc(p.full_name),esc(p.email),bd(p.role),bd(p.status),p.id===S.p.id?'':p.status!=='active'?bt('uOn',p.id,'activate'):bt('uOff',p.id,'disable','dg')]))}};
 const NEED={dashboard:['motorcycles','customers','rental_transactions'],motors:['motorcycles'],customers:['customers'],rentals:['rental_transactions','customers','motorcycles'],users:['profiles']};
-async function render(){const w=$('#view');if(!w)return;w.innerHTML='<div class="sk"></div><div class="sk"></div>';
-try{await Promise.all(NEED[S.view].map(async t=>S.d[t]=await load(t)));w.innerHTML=V[S.view]();POST[S.view]?.()}catch(e){w.innerHTML=`<div class="card" style="color:var(--dg)">${esc(emsg(e))}</div>`}}
+async function render(){const w=$('#view');if(!w)return;w.innerHTML='<div class="sk"></div><div class="sk"></div>';bar(1);
+try{await Promise.all(NEED[S.view].map(async t=>S.d[t]=await load(t)));w.innerHTML=V[S.view]();POST[S.view]?.()}catch(e){w.innerHTML=`<div class="card" style="color:var(--dg)">${esc(emsg(e))}</div>`}finally{bar(-1)}}
 function go(v){S.view=v;document.querySelectorAll('#mrp .ni').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#ttl').textContent=tr(v);render()}
 function shell(){const nv=[['dashboard','dash'],['motors','bike'],['customers','users'],['rentals','doc'],['calendar','cal'],...(S.p.role==='admin'?[['service','wrench'],['reports','chart'],['gps','pin'],['users','shield'],['settings','cog']]:[])].map(([v,i])=>`<button class="ni" data-a="go" data-v="${v}">${ic(i)}<span>${tr(v)}</span></button>`).join('');
-A.innerHTML=`<aside class="sb glass"><div class="br">Motor<b>Rental</b>Pro</div>${nv}</aside><main>${DEMO?`<div class="pv">${tr('pv')}</div>`:''}<header class="top glass"><h1 id="ttl"></h1><button class="btn sm" data-a="lg">${S.lang.toUpperCase()}</button><button class="btn sm" data-a="th">${ic('moon')}</button><span class="mu nm">${esc(S.p.full_name)} · ${tr('s_'+S.p.role)}</span><button class="btn sm" data-a="out">${tr('logout')}</button></header><div id="view"></div></main><nav class="bn glass">${nv}</nav>`;go(S.view)}
+A.innerHTML=`<aside class="sb glass"><div class="br">Motor<b>Rental</b>Pro</div>${nv}</aside><main>${DEMO?`<div class="pv">${tr('pv')}</div>`:''}<header class="top glass"><h1 id="ttl"></h1>${insBtn()}<button class="btn sm" data-a="lg">${S.lang.toUpperCase()}</button><button class="btn sm" data-a="th">${ic('moon')}</button><span class="mu nm">${esc(S.p.full_name)} · ${tr('s_'+S.p.role)}</span><button class="btn sm" data-a="out">${tr('logout')}</button></header><div id="view"></div></main><nav class="bn glass">${nv}</nav>`;go(S.view)}
 function loginUI(){S.scr='login';const cu=S.lm==='cust',f=(n,t,l,ac)=>`<label class="fl"><span>${tr(l)}</span><input class="in" name="${n}" type="${t}" autocomplete="${ac||'on'}"></label>`;
-A.innerHTML=`<div class="lw">${DEMO?`<div class="pv">${tr('pv')}</div>`:''}<form class="card lg glass" id="lf"><div class="br" style="padding:0">${brand()}</div><div class="tabs" style="margin:0"><button type="button" class="tb${cu?'':' on'}" style="flex:1" data-a="lm" data-v="staff">${tr('as_staff')}</button><button type="button" class="tb${cu?' on':''}" style="flex:1" data-a="lm" data-v="cust">${tr('as_cust')}</button></div><h2 style="margin:0">${tr(S.reg&&!cu?'register':'login')}</h2>${S.reg&&!cu?f('name','text','full_name'):''}${cu?f('user','text','username','username'):f('email','email','email','username')}${f('pw','password','password','current-password')}<button class="btn ac">${tr(S.reg&&!cu?'register':'login')}</button>${cu?`<p class="mu" style="margin:0">${tr('cust_hint')}</p>`:`<p class="mu" style="text-align:center;cursor:pointer;margin:0" data-a="sw">${tr(S.reg?'haveacc':'noacc')}</p>`}${demoOn()?`<div class="mu" style="text-align:center">${tr('demo_t')}</div><button type="button" class="btn" data-a="qa">${tr('qa')}</button><button type="button" class="btn" data-a="qk">${tr('qk')}</button><button type="button" class="btn" data-a="qr">${tr('qr')}</button>`:''}<button type="button" class="btn sm" data-a="home">${tr('back')}</button><button type="button" class="btn sm" data-a="lg">${S.lang.toUpperCase()}</button></form></div>`}
+A.innerHTML=`<div class="lw">${DEMO?`<div class="pv">${tr('pv')}</div>`:''}<form class="card lg glass" id="lf"><div class="br" style="padding:0">${brand()}</div><div class="tabs" style="margin:0"><button type="button" class="tb${cu?'':' on'}" style="flex:1" data-a="lm" data-v="staff">${tr('as_staff')}</button><button type="button" class="tb${cu?' on':''}" style="flex:1" data-a="lm" data-v="cust">${tr('as_cust')}</button></div><h2 style="margin:0">${tr(S.reg&&!cu?'register':'login')}</h2>${S.reg&&!cu?f('name','text','full_name'):''}${cu?f('user','text','username','username'):f('email','email','email','username')}${f('pw','password','password','current-password')}<button class="btn ac">${tr(S.reg&&!cu?'register':'login')}</button>${cu?`<p class="mu" style="margin:0">${tr('cust_hint')}</p>`:`<p class="mu" style="text-align:center;cursor:pointer;margin:0" data-a="sw">${tr(S.reg?'haveacc':'noacc')}</p>`}${demoOn()?`<div class="mu" style="text-align:center">${tr('demo_t')}</div><button type="button" class="btn" data-a="qa">${tr('qa')}</button><button type="button" class="btn" data-a="qk">${tr('qk')}</button><button type="button" class="btn" data-a="qr">${tr('qr')}</button>`:''}${standalone()?'':`<button type="button" class="btn sm" data-a="inst">${tr('inst')}</button>`}<button type="button" class="btn sm" data-a="home">${tr('back')}</button><button type="button" class="btn sm" data-a="lg">${S.lang.toUpperCase()}</button></form></div>`}
 
 // ===== PENGATURAN, FOTO, LAPORAN, GPS =====
 let C={},MAP=null,HL=null,LF=null;
-const setCfg=a=>{C={};(a||[]).forEach(x=>C[x.key]=x.value)};
+const setCfg=a=>{C={};(a||[]).forEach(x=>C[x.key]=x.value);if(C.company_name)ls('mrp_cn',C.company_name)};
 async function loadCfg(){try{if(DEMO)return setCfg(M.company_settings);const{data}=await sb.rpc('public_settings');setCfg(data)}catch{}}
 const saveCfg=async o=>{const rows=Object.entries(o).map(([key,value])=>({key,value}));
 if(DEMO){rows.forEach(r=>{const x=M.company_settings.find(y=>y.key===r.key);x?x.value=r.value:M.company_settings.push(r)});return}
@@ -453,7 +492,7 @@ const pk=()=>[['day','price_day'],['week','price_week'],['month','price_month']]
 async function landing(){S.scr='land';S.p=null;A.innerHTML='<div class="sk" style="flex:1;margin:16px"></div>';await loadCfg();
 const f=(i,l,t='text')=>`<label class="fl"><span>${tr(l)}</span><input class="in" id="${i}" type="${t}"></label>`;
 A.innerHTML=`<div class="ld">${DEMO?`<div class="pv">${tr('pv')}</div>`:''}
-<nav class="nv glass"><div class="br" style="padding:0">${brand()}</div><div class="lk"><a data-a="sc" data-t="top">${tr('nav_home')}</a><a data-a="sc" data-t="mfleet">${tr('motors')}</a><a data-a="sc" data-t="mhow">${tr('nav_how')}</a><a data-a="sc" data-t="mpk">${tr('nav_pkg')}</a><a data-a="sc" data-t="mct">${tr('nav_ct')}</a></div><span class="sp"></span><button class="btn sm hd" data-a="lg">${S.lang.toUpperCase()}</button><button class="btn sm hd" data-a="th">${ic('moon')}</button><button class="btn sm ac hd" data-a="lgn">${tr('login')}</button><button class="btn sm hb hd" data-a="mm" aria-label="Menu">${ic('menu')}</button><div class="mm" id="mmenu">${[['top','nav_home'],['mfleet','motors'],['mhow','nav_how'],['mpk','nav_pkg'],['mct','nav_ct']].map(([t,k])=>`<a data-a="sc" data-t="${t}">${tr(k)}</a>`).join('')}<a class="wa3" data-a="wat">WhatsApp</a></div><div class="qk"><a class="qp pri" data-a="lgn">${tr('login')}</a><a class="qp" data-a="lg">${S.lang.toUpperCase()}</a><a class="qp" data-a="th">${ic('moon')}</a>${[['mfleet','motors'],['mhow','nav_how'],['mpk','nav_pkg'],['mct','nav_ct']].map(([t,k])=>`<a data-a="sc" data-t="${t}">${tr(k)}</a>`).join('')}<a data-a="wq" data-i="1">${tr('wq1')}</a><a class="wa2" data-a="wat">WhatsApp</a></div></nav>
+<nav class="nv glass"><div class="br" style="padding:0">${brand()}</div><div class="lk"><a data-a="sc" data-t="top">${tr('nav_home')}</a><a data-a="sc" data-t="mfleet">${tr('motors')}</a><a data-a="sc" data-t="mhow">${tr('nav_how')}</a><a data-a="sc" data-t="mpk">${tr('nav_pkg')}</a><a data-a="sc" data-t="mct">${tr('nav_ct')}</a></div><span class="sp"></span>${insBtn()}<button class="btn sm hd" data-a="lg">${S.lang.toUpperCase()}</button><button class="btn sm hd" data-a="th">${ic('moon')}</button><button class="btn sm ac hd" data-a="lgn">${tr('login')}</button><button class="btn sm hb hd" data-a="mm" aria-label="Menu">${ic('menu')}</button><div class="mm" id="mmenu">${[['top','nav_home'],['mfleet','motors'],['mhow','nav_how'],['mpk','nav_pkg'],['mct','nav_ct']].map(([t,k])=>`<a data-a="sc" data-t="${t}">${tr(k)}</a>`).join('')}${standalone()?'':`<a data-a="inst">${tr('inst')}</a>`}<a class="wa3" data-a="wat">WhatsApp</a></div><div class="qk"><a class="qp pri" data-a="lgn">${tr('login')}</a><a class="qp" data-a="lg">${S.lang.toUpperCase()}</a><a class="qp" data-a="th">${ic('moon')}</a>${[['mfleet','motors'],['mhow','nav_how'],['mpk','nav_pkg'],['mct','nav_ct']].map(([t,k])=>`<a data-a="sc" data-t="${t}">${tr(k)}</a>`).join('')}<a data-a="wq" data-i="1">${tr('wq1')}</a><a class="wa2" data-a="wat">WhatsApp</a></div></nav>
 <section class="hero"><div class="hbg"></div><div class="w hg"><h1>${tr('h1a')}<br><span>${tr('h1b')}</span></h1><p style="font-size:15px;max-width:460px">${esc(C.tagline)||tr('hsub')}</p><div class="chips">${['c1','c2','c3'].map(k=>`<span>${ic('ok')}${tr(k)}</span>`).join('')}</div></div></section>
 <div class="w"><div class="card sbx"><div class="tabs">${['hour','day','week','month'].map(k=>`<button class="tb${L.tab===k?' on':''}" data-a="tab" data-v="${k}">${tr('t_'+k)}</button>`).join('')}</div><div class="sg">${f('mq1','f_loc')}${f('mq2','f_d1','date')}${f('mq3','f_t','time')}${f('mq4','f_d2','date')}<button class="btn cta" data-a="srch">${tr('srch')}</button></div></div></div>
 <section id="mfleet" class="w sec"><h2>${tr('fl_t')}</h2><p class="mu" style="margin:0">${tr('fl_s')}</p><div class="gr5" id="mfl"><div class="sk"></div></div></section>
@@ -492,11 +531,11 @@ try{CU.d=await crpc('cust_me',{p_token:CU.token})}catch(e){CU.token=null;ls('mrp
 drawPortal()}
 const rc=r=>`<div class="card" style="display:grid;gap:4px"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(r.motor)} · ${esc(r.plate)}</b>${bd(r.status)}</div><div class="mu">${fd(r.start_at)} → ${fd(r.end_at)}</div><div class="mu">${esc(r.trx_no)} · ${tr('total')} ${rp(r.total)} · ${tr('paid')} ${rp(r.paid)} ${bd(r.payment_status)}</div></div>`;
 function drawPortal(){const d=CU.d,act=d.rentals.find(r=>r.status==='aktif'),rest=d.rentals.filter(r=>r!==act);
-A.innerHTML=`<div class="ld">${DEMO?`<div class="pv">${tr('pv')}</div>`:''}<nav class="nv glass"><div class="br" style="padding:0">${brand()}</div><span class="sp" style="flex:1"></span><button class="btn sm" data-a="lg">${S.lang.toUpperCase()}</button><button class="btn sm" data-a="th">${ic('moon')}</button><button class="btn sm ac" data-a="cOut">${tr('logout')}</button></nav>
+A.innerHTML=`<div class="ld">${DEMO?`<div class="pv">${tr('pv')}</div>`:''}<nav class="nv glass"><div class="br" style="padding:0">${brand()}</div><span class="sp" style="flex:1"></span>${insBtn()}<button class="btn sm" data-a="lg">${S.lang.toUpperCase()}</button><button class="btn sm" data-a="th">${ic('moon')}</button><button class="btn sm ac" data-a="cOut">${tr('logout')}</button></nav>
 <div class="w" style="max-width:720px;padding:20px 16px;display:grid;gap:12px"><h2 style="margin:0">${tr('hello')}, ${esc(d.customer.full_name)}</h2>
 ${act?`<div class="card" style="display:grid;gap:6px;border-color:var(--ac)"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:17px">${esc(act.motor)}</b>${bd(new Date(act.end_at)<new Date()?'late':'aktif')}</div><div>${esc(act.plate)} · ${esc(act.trx_no)}</div><div class="mu">${tr('start')}: ${fd(act.start_at)}</div><div><b>${tr('ret_by')}: ${fd(act.end_at)}</b></div><div class="mu">${tr('total')} ${rp(act.total)} · ${tr('paid')} ${rp(act.paid)} ${bd(act.payment_status)}</div></div>
 <div class="card" style="display:grid;gap:8px"><b>📍 ${tr('share_t')}</b><p class="mu" style="margin:0">${tr('share_d')}</p><div id="shs" class="mu"></div><button class="btn ac" id="shb" data-a="shTog"></button></div>`:`<div class="card mu">${tr('no_active')}</div>`}
-${rest.length?`<h3 style="margin:8px 0 0">${tr('history')}</h3>${rest.map(rc).join('')}`:''}<button class="btn" data-a="pHelp">💬 ${tr('help_wa')}</button></div></div>`;setShareUI()}
+${rest.length?`<h3 style="margin:8px 0 0">${tr('history')}</h3>${rest.map(rc).join('')}`:''}<button class="btn" data-a="pHelp">💬 ${tr('help_wa')}</button>${standalone()?'':`<button class="btn" data-a="inst">⬇ ${tr('inst')}</button>`}</div></div>`;setShareUI()}
 function setShareUI(){const b=$('#shb'),t=$('#shs');if(!b)return;b.textContent=tr(CU.sharing?'share_off':'share_on');
 t.innerHTML=(CU.sharing?(CU.at&&!CU.err?`<b style="color:var(--ok)">● ${tr('share_live')}</b>`:`<b>◌ ${tr('share_wait')}</b>`)+(CU.at?` · ${tr('share_last')}: ${CU.at.toLocaleTimeString()} (${tr('share_acc')} ±${CU.acc} m)`:''):'')+(CU.err?`<div style="color:var(--dg)">${esc(CU.err)}</div>`:'')}
 function shareOn(){if(!navigator.geolocation)return toast(tr('geo_na'),1);CU.sharing=true;CU.last=0;CU.err='';CU.at=null;setShareUI();
@@ -524,6 +563,12 @@ shTog(){CU.sharing?shareOff():shareOn()},pHelp(){wa('Halo Admin, saya '+CU.d.cus
 async cOut(){shareOff();try{if(!DEMO)await crpc('cust_logout',{p_token:CU.token})}catch{}CU.token=null;CU.d=null;ls('mrp_ct','');DEMO=IS_PREVIEW;landing()},
 cAcct:d=>{const c=byId('customers',d.id);modal(tr('acct_set')+' · '+c.full_name,[['p_username','username'],['p_password','password','password']],{p_username:c.phone||''},async x=>{await rpc('cust_set_credentials',{p_customer:d.id,p_username:x.p_username.trim(),p_password:x.p_password})},{req:['p_username','p_password'],vd:x=>x.p_username.trim().length>=4&&x.p_password.length>=6?null:'DATA_TIDAK_VALID'})}};
 
+// ===== Instal PWA =====
+Object.assign(IC,{dl:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>'});
+const insBtn=()=>standalone()?'':`<button class="btn sm ins" data-a="inst">${ic('dl')}<span>${tr('inst')}</span></button>`;
+const IACT={async inst(){$('#mmenu')?.classList.remove('on');if(DEFER){DEFER.prompt();try{await DEFER.userChoice}catch{}DEFER=null;return}
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);info(`<h3 style="margin:0 0 8px">${tr('inst_t')}</h3><p style="margin:0">${tr(ios?'inst_ios':'inst_and')}</p>`)}};
+
 // ===== Auth & aksi =====
 async function enter(u){const{data:p,error:pe}=await sb.from('profiles').select('*').eq('id',u.id).maybeSingle();
 if(pe||!p||p.status!=='active'){await sb.auth.signOut();throw pe||Error(!p?'PROFIL_TIDAK_ADA':p.status==='pending'?'AKUN_PENDING':'AKUN_NONAKTIF')}
@@ -532,7 +577,7 @@ const quick=async r=>{S.p=r==='admin'?M.profiles[0]:{id:'pk',full_name:'Kasir De
 const del=async(t,id)=>{if(!confirm(tr('confirm')))return;try{await rm(t,id);toast(tr('saved'));render()}catch(e){toast(emsg(e),1)}};
 const act=async(id,a)=>{if(!confirm(tr('confirm')))return;try{await rpc('rental_action',{p_id:id,p_action:a});toast(tr('saved'));render()}catch(e){toast(emsg(e),1)}};
 const staff=async(id,st)=>{try{await rpc('set_staff',{p_id:id,p_role:byId('profiles',id).role,p_status:st});render()}catch(e){toast(emsg(e),1)}};
-const ACT={...LACT,...XACT,...XACT2,...PACT,go:d=>go(d.v),lg(){S.lang=S.lang==='id'?'en':'id';ls('mrp_l',S.lang);if(!DEMO&&S.p)sb.rpc('set_language',{p_lang:S.lang});S.p?shell():S.scr==='login'?loginUI():S.scr==='portal'?drawPortal():landing()},
+const ACT={...LACT,...XACT,...XACT2,...PACT,...IACT,go:d=>go(d.v),lg(){S.lang=S.lang==='id'?'en':'id';ls('mrp_l',S.lang);if(!DEMO&&S.p)sb.rpc('set_language',{p_lang:S.lang});S.p?shell():S.scr==='login'?loginUI():S.scr==='portal'?drawPortal():landing()},
 th(){R.classList.toggle('dark');ls('mrp_t',R.classList.contains('dark')?'d':'l')},
 out:async()=>{if(!DEMO)await sb.auth.signOut();S.p=null;S.d={};DEMO=IS_PREVIEW;landing()},
 sw(){S.reg=S.reg?0:1;loginUI()},
@@ -541,21 +586,19 @@ cAdd:()=>custForm({}),cEdit:d=>custForm(byId('customers',d.id)),cDel:d=>del('cus
 rAdd:()=>rentalForm(),rGo:d=>act(d.id,'start'),rBack:d=>act(d.id,'return'),rCx:d=>act(d.id,'cancel'),
 uOn:d=>staff(d.id,'active'),uOff:d=>staff(d.id,'disabled')};
 R.onclick=e=>{const b=e.target.closest('[data-a]');if(b&&ACT[b.dataset.a])ACT[b.dataset.a](b.dataset)};
-A.addEventListener('submit',async e=>{if(e.target.id!=='lf')return;e.preventDefault();
+const doLogin=async e=>{
 const f=new FormData(e.target),em=String(f.get('email')||'').trim(),pw=String(f.get('pw')||'');
 if(S.lm==='cust'){const u=String(f.get('user')||'').trim();if(!u||!pw)return toast(tr('req')+tr('username')+' / '+tr('password'),1);try{await custLogin(u,pw)}catch(x){toast(emsg(x),1)}return}
 if(DEMO)return quick('admin');
 if(!em||!pw)return toast(tr('req')+tr('email')+' / '+tr('password'),1);
 try{if(S.reg){const{error}=await sb.auth.signUp({email:em,password:pw,options:{data:{full_name:String(f.get('name')||'')}}});if(error)throw error;await sb.auth.signOut();S.reg=0;loginUI();toast(tr('registered'));return}
-const{data,error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;await enter(data.user)}catch(x){toast(emsg(x),1)}});
+const{data,error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;await enter(data.user)}catch(x){toast(emsg(x),1)}};
+A.addEventListener('submit',async e=>{if(e.target.id!=='lf')return;e.preventDefault();const b=$('.btn.ac',e.target);b.classList.add('spin');try{await doLogin(e)}finally{b.classList.remove('spin')}});
 
-// ===== PWA (manifest Data URI + Service Worker via Blob) =====
-try{const ico='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f172a"/><text x="32" y="43" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="700">M</text></svg>');
-const l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify({name:'Motor Rental Pro',short_name:'MotorRental',start_url:location.href,display:'standalone',background_color:'#f6f8fc',theme_color:'#0f172a',icons:[{src:ico,sizes:'any',type:'image/svg+xml'}]}));document.head.append(l);
-if('serviceWorker'in navigator){const sw=new Blob(["self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(clients.claim()));self.addEventListener('fetch',()=>{});"],{type:'text/javascript'});navigator.serviceWorker.register(URL.createObjectURL(sw)).catch(()=>{})}}catch{}
 
 // ===== Start =====
 if(ls('mrp_t')==='d')R.classList.add('dark');
-if(DEMO)landing();
-else{const{data:{session}}=await sb.auth.getSession();if(session){try{await enter(session.user)}catch(x){await landing();toast(emsg(x),1)}}else if(ls('mrp_ct')){CU.token=ls('mrp_ct');await portal()}else landing()}
+if(DEMO)await landing();
+else{const{data:{session}}=await sb.auth.getSession();if(session){try{await enter(session.user)}catch(x){await landing();toast(emsg(x),1)}}else if(ls('mrp_ct')){CU.token=ls('mrp_ct');await portal()}else await landing()}
+hideSplash();
 </script>
