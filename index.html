@@ -193,6 +193,39 @@
 #mrp .btn.ins{display:inline-flex;align-items:center;gap:4px}
 @media(max-width:600px){#mrp .btn.ins{display:none!important}}
 @media(prefers-reduced-motion:reduce){#mrp .spb,#mrp .spr,#mrp .spp i,#mrp-bar::before{animation:none}}
+
+/* ===== Dasbor: grafik & detail transaksi ===== */
+#mrp .dg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+#mrp .dg .w2{grid-column:span 2}
+@media(max-width:1100px){#mrp .dg{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){#mrp .dg{grid-template-columns:1fr}#mrp .dg .w2{grid-column:auto}}
+#mrp .stc{cursor:pointer;transition:border-color .15s,transform .15s}
+#mrp .stc:hover{border-color:var(--ac);transform:translateY(-1px)}
+#mrp .stc .num{font-size:clamp(18px,2.2vw,24px);overflow-wrap:anywhere}
+#mrp .chh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+#mrp .ch{width:100%;height:auto;display:block}
+#mrp .ch .gl{stroke:var(--bd);stroke-width:1;stroke-dasharray:3 3}
+#mrp .ch .ax{fill:var(--mu);font-size:10px}
+#mrp .ch .ln{fill:none;stroke:var(--ac);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+#mrp .ch .dot{fill:var(--bg);stroke:var(--ac);stroke-width:2}
+#mrp .ch .hit{fill:transparent}
+#mrp .ch .pt,#mrp .ch .bar,#mrp .dn .seg{cursor:pointer}
+#mrp .ch .pt:hover .dot{fill:var(--ac)}
+#mrp .ch .bar:hover .hit{fill:rgba(15,155,147,.08)}
+#mrp .dn{width:150px;height:150px;flex:none}
+#mrp .dn .seg{transition:opacity .15s}#mrp .dn .seg:hover{opacity:.75}
+#mrp .dn .dnn{font-size:24px;font-weight:800;fill:var(--tx)}#mrp .dn .ax{fill:var(--mu);font-size:9px}
+#mrp .dnl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#mrp .dli{display:flex;align-items:center;gap:8px;padding:3px 6px;border-radius:6px;cursor:pointer;font-size:13px}
+#mrp .dli:hover,#mrp .hb:hover{background:rgba(15,155,147,.08)}
+#mrp .dli i{width:10px;height:10px;border-radius:3px;flex:none}
+#mrp .hb{padding:6px;border-radius:8px;cursor:pointer}
+#mrp .hb .hl{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:3px}
+#mrp .hb .ht{height:8px;border-radius:8px;background:var(--bd);overflow:hidden}#mrp .hb .ht i{display:block;height:100%;border-radius:8px}
+#mrp tr.ckr{cursor:pointer}#mrp tr.ckr:hover td{background:rgba(15,155,147,.08)}
+#mrp .lk2{color:var(--ac);cursor:pointer;text-decoration:underline}
+#mrp .mn .num{font-size:18px}
+#mrp .ddt td,#mrp .ddt th{padding:8px 6px;font-size:13px}
 </style>
 <div id="mrp"><div id="mrp-bar"></div><div id="mrp-splash"><div class="spl"><svg class="spb" viewBox="0 0 240 140" aria-hidden="true"><g class="wh"><circle cx="55" cy="100" r="22" fill="#fff" stroke="#0f172a" stroke-width="7"/><path d="M55 80v40M35 100h40M41 86l28 28M69 86l-28 28" stroke="#94a3b8" stroke-width="2"/></g><g class="wh"><circle cx="190" cy="100" r="22" fill="#fff" stroke="#0f172a" stroke-width="7"/><path d="M190 80v40M170 100h40M176 86l28 28M204 86l-28 28" stroke="#94a3b8" stroke-width="2"/></g><path d="M42 96Q44 70 72 68L132 70L152 96Z" fill="#0f9b93"/><rect x="120" y="90" width="44" height="8" rx="4" fill="#0b7f79"/><rect x="62" y="56" width="66" height="12" rx="6" fill="#0f172a"/><path d="M150 98L172 54M164 50h18" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/><circle cx="184" cy="60" r="5" fill="#fde047"/><path d="M96 56L112 34L166 50" stroke="#f25c3f" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="116" cy="20" r="11" fill="#f25c3f"/></svg><div class="spr"></div><div class="spt">Motor<b>Rental</b>Pro</div><div class="spp"><i></i></div></div></div><div id="app"></div><div id="tt"></div></div>
 <script type="module">
@@ -233,6 +266,8 @@ Object.assign(D.id,K(`as_staff=Staf|as_cust=Penyewa|username=Username|cust_hint=
 Object.assign(D.id,K(`nofn=Fungsi database '%' belum terpasang. Jalankan file SQL tambahan terbaru di Supabase SQL Editor, lalu jalankan: notify pgrst, 'reload schema';|noperm=Tabel atau izin database '%' belum siap. Jalankan file SQL tambahan terbaru di Supabase SQL Editor.`));Object.assign(D.en,K(`nofn=Database function '%' is not installed. Run the latest extra SQL file in Supabase SQL Editor, then run: notify pgrst, 'reload schema';|noperm=Database table or permission '%' is not ready. Run the latest extra SQL file in Supabase SQL Editor.`));
 Object.assign(D.id,K(`share_wait=Menunggu pengiriman lokasi pertama...`));Object.assign(D.en,K(`share_wait=Waiting for the first location to be sent...`));
 Object.assign(D.id,K(`inst=Instal aplikasi|inst_t=Instal aplikasi|inst_and=Android (Chrome): buka menu ⋮ lalu pilih Instal aplikasi atau Tambahkan ke layar utama. Komputer (Chrome/Edge): klik ikon instal di kanan bilah alamat, atau menu ⋮ lalu Instal Motor Rental Pro.|inst_ios=iPhone/iPad (Safari): ketuk tombol Bagikan, lalu pilih Tambah ke Layar Utama.`));Object.assign(D.en,K(`inst=Install app|inst_t=Install app|inst_and=Android (Chrome): open the ⋮ menu, then choose Install app or Add to Home screen. Desktop (Chrome/Edge): click the install icon at the right of the address bar, or the ⋮ menu then Install Motor Rental Pro.|inst_ios=iPhone/iPad (Safari): tap the Share button, then choose Add to Home Screen.`));
+Object.assign(D.id,K(`ch_daily=Pendapatan harian (14 hari)|ch_monthly=Pendapatan bulanan (12 bulan)|ch_status=Status motor|ch_cost=Pendapatan vs biaya servis (6 bulan)|ch_top=Motor paling sering disewa|ch_util=Tingkat penggunaan motor (30 hari)|inc_month=Pendapatan bulan ini|receivable=Piutang|svc_month=Biaya servis bulan ini|profit=Keuntungan bulan ini|leg_rev=Pendapatan|leg_cost=Biaya servis|dd_hint=Klik kartu atau grafik untuk melihat detail transaksi.|dd_back=Kembali|dd_open=Buka menu Rental|cnt_trx=Transaksi|n_rent=sewa|dd_dur=Durasi|dd_subtotal=Harga sewa|dd_fine=Denda keterlambatan|dd_none=Tidak ada data pada periode ini.|dur_h=jam|dur_d=hari|rev_note=Pendapatan = jumlah yang dibayar pada transaksi, menurut tanggal transaksi.`));Object.assign(D.en,K(`ch_daily=Daily revenue (14 days)|ch_monthly=Monthly revenue (12 months)|ch_status=Bike status|ch_cost=Revenue vs service cost (6 months)|ch_top=Most rented bikes|ch_util=Bike utilization (30 days)|inc_month=Revenue this month|receivable=Receivables|svc_month=Service cost this month|profit=Profit this month|leg_rev=Revenue|leg_cost=Service cost|dd_hint=Click a card or chart to see the transaction details.|dd_back=Back|dd_open=Open Rentals menu|cnt_trx=Transactions|n_rent=rentals|dd_dur=Duration|dd_subtotal=Rental price|dd_fine=Late fee|dd_none=No data for this period.|dur_h=hours|dur_d=days|rev_note=Revenue = amount paid on transactions, by transaction date.`));
+Object.assign(D.id,K(`share_resume=Lanjutkan berbagi lokasi|share_paused=Berbagi lokasi dijeda. Ketuk tombol untuk melanjutkan.|chk_perm=Izin lokasi|chk_wake=Layar tetap menyala saat berbagi|perm_granted=Diizinkan|perm_denied=Ditolak|perm_prompt=Belum diminta|geo_off=GPS ponsel tidak aktif atau sinyal lemah. Aktifkan GPS/Lokasi di ponsel Anda.|tips_t=Agar lokasi tetap terdeteksi|tips_d=1) Aktifkan GPS/Lokasi di ponsel (akurasi tinggi). 2) Izinkan lokasi untuk browser/aplikasi ini (Saat aplikasi digunakan atau Selalu). 3) Instal aplikasi ke layar utama dan biarkan terbuka. 4) Matikan penghemat baterai untuk Chrome/aplikasi ini. 5) Jangan tutup aplikasi selama masa sewa.|g_focus=Lihat di peta|g_stale_note=Offline berarti titik terakhir sudah lama: HP mati, GPS dimatikan, aplikasi ditutup, atau sinyal hilang. Titik terakhir tetap tampil (abu-abu) sampai sewa selesai.|u_s=dtk|u_m=mnt|u_h=jam|ago=lalu`));Object.assign(D.en,K(`share_resume=Resume sharing location|share_paused=Location sharing is paused. Tap the button to resume.|chk_perm=Location permission|chk_wake=Screen stays on while sharing|perm_granted=Allowed|perm_denied=Denied|perm_prompt=Not asked yet|geo_off=Phone GPS is off or the signal is weak. Turn on GPS/Location on your phone.|tips_t=To keep your location detected|tips_d=1) Turn on GPS/Location on your phone (high accuracy). 2) Allow location for this browser/app (While using or Always). 3) Install the app to your home screen and keep it open. 4) Turn off battery saver for Chrome/this app. 5) Do not close the app during the rental.|g_focus=Show on map|g_stale_note=Offline means the last point is old: phone off, GPS turned off, app closed, or no signal. The last point stays visible (grey) until the rental ends.|u_s=sec|u_m=min|u_h=hr|ago=ago`));
 const S={lang:ls('mrp_l')||'id',view:'dashboard',d:{},p:null,reg:0};
 const tr=k=>D[S.lang][k]??k;
 const emsg=e=>{const m=e.message||String(e),f=m.match(/find the function public\.(\w+)/),t=m.match(/permission denied for (?:table|function) (\w+)/)||m.match(/find the table 'public\.(\w+)'/)||m.match(/relation "?(?:public\.)?(\w+)"? does not exist/);
@@ -250,15 +285,18 @@ let sb=null;
 if(!IS_PREVIEW){const{createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm');sb=createClient(SUPABASE_URL,SUPABASE_ANON_KEY)}
 const uid=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random());
 const mkDemo=()=>{const m1=uid(),m2=uid(),m3=uid(),c1=uid(),c2=uid(),now=Date.now();
+const gen=[...Array(28)].map((_,i)=>{const n=i+1,st=new Date(now-n*2.3*864e5),dy=1+n%4,en=new Date(+st+dy*864e5),tot=[80000,150000,70000][n%3]*dy,half=n%7===0;
+return{id:uid(),trx_no:'TRX-DEMO-'+String(n+1).padStart(3,'0'),customer_id:n%2?c1:c2,motorcycle_id:[m1,m2,m3][n%3],start_at:st.toISOString(),end_at:en.toISOString(),deposit:50000,discount:0,total_amount:tot,paid_amount:half?Math.round(tot/2):tot,payment_method:['cash','transfer','qris'][n%3],payment_status:half?'dp':'lunas',status:'selesai',late_fee:0,created_at:st.toISOString(),returned_at:en.toISOString()}});
+const sd=n=>new Date(now-n*864e5).toLocaleDateString('en-CA'),svs=[[m2,'oli',20,100000],[m3,'rutin',45,150000],[m1,'ban',5,250000]].map(([m,c,n,t],i)=>({id:uid(),service_no:'SRV-DEMO-00'+(i+1),motorcycle_id:m,service_date:sd(n),km:8000+i*3000,category:c,cost_labor:Math.round(t*.3),cost_parts:Math.round(t*.7),total_cost:t,status:'selesai',next_date:null,next_km:null}));
 return{motorcycles:[
 {id:m1,plate_number:'B 1234 DMO',brand:'Honda',model:'Vario 125',year:2022,color:'Putih',cc:125,transmission:'matic',price_hour:15000,price_day:80000,price_week:450000,price_month:1500000,status:'sedang_disewa'},
 {id:m2,plate_number:'B 5678 DMO',brand:'Yamaha',model:'NMAX 155',year:2023,color:'Hitam',cc:155,transmission:'matic',price_hour:25000,price_day:150000,price_week:900000,price_month:3000000,status:'tersedia'},
 {id:m3,plate_number:'B 9012 DMO',brand:'Honda',model:'Beat',year:2021,color:'Merah',cc:110,transmission:'matic',price_hour:12000,price_day:70000,price_week:400000,price_month:1300000,status:'tersedia'}],
 customers:[{id:c1,full_name:'Budi Santoso (Demo)',nik:'3201010101010001',phone:'081234567890',address:'Alamat contoh',sim_number:'SIM-DEMO-1',has_account:true},{id:c2,full_name:'Sari Wulandari (Demo)',nik:'3201010101010002',phone:'081298765432',address:'Alamat contoh',sim_number:'SIM-DEMO-2',has_account:false}],
-rental_transactions:[{id:uid(),trx_no:'TRX-DEMO-001',customer_id:c1,motorcycle_id:m1,start_at:new Date(now-2*36e5).toISOString(),end_at:new Date(now+22*36e5).toISOString(),deposit:100000,discount:0,total_amount:80000,paid_amount:80000,payment_method:'cash',payment_status:'lunas',status:'aktif',late_fee:0,created_at:new Date(now-2*36e5).toISOString()}],
+rental_transactions:[{id:uid(),trx_no:'TRX-DEMO-001',customer_id:c1,motorcycle_id:m1,start_at:new Date(now-2*36e5).toISOString(),end_at:new Date(now+22*36e5).toISOString(),deposit:100000,discount:0,total_amount:80000,paid_amount:80000,payment_method:'cash',payment_status:'lunas',status:'aktif',late_fee:0,created_at:new Date(now-2*36e5).toISOString()},...gen],
 company_settings:[{key:'demo_mode',value:'1'}],
 gps_devices:[{id:uid(),kind:'tracker',sim:true,device_id:'DEMO-TRK-1',motorcycle_id:m1,last_seen:null,last_ts:null,last_lat:null,last_lng:null,last_speed:null}],
-service_records:[],
+service_records:svs,
 profiles:[{id:'p1',full_name:'Admin Demo',email:'admin@demo.id',role:'admin',status:'active'},{id:'p2',full_name:'Kasir Baru',email:'kasir@demo.id',role:'kasir',status:'pending'}]}};
 let DEMO=IS_PREVIEW;
 let M=DEMO?mkDemo():null;
@@ -534,34 +572,127 @@ function drawPortal(){const d=CU.d,act=d.rentals.find(r=>r.status==='aktif'),res
 A.innerHTML=`<div class="ld">${DEMO?`<div class="pv">${tr('pv')}</div>`:''}<nav class="nv glass"><div class="br" style="padding:0">${brand()}</div><span class="sp" style="flex:1"></span>${insBtn()}<button class="btn sm" data-a="lg">${S.lang.toUpperCase()}</button><button class="btn sm" data-a="th">${ic('moon')}</button><button class="btn sm ac" data-a="cOut">${tr('logout')}</button></nav>
 <div class="w" style="max-width:720px;padding:20px 16px;display:grid;gap:12px"><h2 style="margin:0">${tr('hello')}, ${esc(d.customer.full_name)}</h2>
 ${act?`<div class="card" style="display:grid;gap:6px;border-color:var(--ac)"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:17px">${esc(act.motor)}</b>${bd(new Date(act.end_at)<new Date()?'late':'aktif')}</div><div>${esc(act.plate)} · ${esc(act.trx_no)}</div><div class="mu">${tr('start')}: ${fd(act.start_at)}</div><div><b>${tr('ret_by')}: ${fd(act.end_at)}</b></div><div class="mu">${tr('total')} ${rp(act.total)} · ${tr('paid')} ${rp(act.paid)} ${bd(act.payment_status)}</div></div>
-<div class="card" style="display:grid;gap:8px"><b>📍 ${tr('share_t')}</b><p class="mu" style="margin:0">${tr('share_d')}</p><div id="shs" class="mu"></div><button class="btn ac" id="shb" data-a="shTog"></button></div>`:`<div class="card mu">${tr('no_active')}</div>`}
-${rest.length?`<h3 style="margin:8px 0 0">${tr('history')}</h3>${rest.map(rc).join('')}`:''}<button class="btn" data-a="pHelp">💬 ${tr('help_wa')}</button>${standalone()?'':`<button class="btn" data-a="inst">⬇ ${tr('inst')}</button>`}</div></div>`;setShareUI()}
-function setShareUI(){const b=$('#shb'),t=$('#shs');if(!b)return;b.textContent=tr(CU.sharing?'share_off':'share_on');
-t.innerHTML=(CU.sharing?(CU.at&&!CU.err?`<b style="color:var(--ok)">● ${tr('share_live')}</b>`:`<b>◌ ${tr('share_wait')}</b>`)+(CU.at?` · ${tr('share_last')}: ${CU.at.toLocaleTimeString()} (${tr('share_acc')} ±${CU.acc} m)`:''):'')+(CU.err?`<div style="color:var(--dg)">${esc(CU.err)}</div>`:'')}
-function shareOn(){if(!navigator.geolocation)return toast(tr('geo_na'),1);CU.sharing=true;CU.last=0;CU.err='';CU.at=null;setShareUI();
-try{navigator.wakeLock?.request('screen').then(w=>CU.wl=w).catch(()=>{})}catch{}
-CU.watch=navigator.geolocation.watchPosition(async p=>{const n=Date.now();if(n-CU.last<10000)return;CU.last=n;
-try{await crpc('cust_share_location',{p_token:CU.token,p_lat:p.coords.latitude,p_lng:p.coords.longitude,p_speed:p.coords.speed!=null?p.coords.speed*3.6:null});CU.err='';CU.at=new Date();CU.acc=Math.round(p.coords.accuracy||0)}
-catch(x){CU.err=emsg(x);if(/TIDAK_ADA_SEWA_AKTIF|SESI_TIDAK_VALID|find the function|permission denied/.test(x.message||''))shareOff(true)}setShareUI()},
-e=>{CU.err=tr(e.code===1?'geo_denied':'geo_fail');shareOff(true)},{enableHighAccuracy:true,maximumAge:5000,timeout:20000})}
-function shareOff(keep){if(CU.watch!=null)navigator.geolocation.clearWatch(CU.watch);CU.watch=null;CU.sharing=false;try{CU.wl?.release()}catch{}CU.wl=null;if(!keep)CU.err='';setShareUI()}
+<div class="card" style="display:grid;gap:8px"><b>📍 ${tr('share_t')}</b><p class="mu" style="margin:0">${tr('share_d')}</p><div id="shs" class="mu"></div><details class="mu"><summary>${tr('tips_t')}</summary><p style="margin:6px 0 0">${tr('tips_d')}</p></details><button class="btn ac" id="shb" data-a="shTog"></button></div>`:`<div class="card mu">${tr('no_active')}</div>`}
+${rest.length?`<h3 style="margin:8px 0 0">${tr('history')}</h3>${rest.map(rc).join('')}`:''}<button class="btn" data-a="pHelp">💬 ${tr('help_wa')}</button>${standalone()?'':`<button class="btn" data-a="inst">⬇ ${tr('inst')}</button>`}</div></div>`;setShareUI();autoShare(!!act)}
+const geoPerm=()=>navigator.permissions&&navigator.permissions.query?navigator.permissions.query({name:'geolocation'}).catch(()=>null):Promise.resolve(null);
+function setShareUI(){const b=$('#shb'),t=$('#shs');if(!b)return;b.textContent=tr(CU.sharing?'share_off':(CU.paused?'share_resume':'share_on'));
+const ck=(ok,l)=>`<div>${ok?'✅':'⚠️'} ${l}</div>`,live=CU.sharing&&CU.at&&!CU.err;
+t.innerHTML=(CU.sharing?(live?`<b style="color:var(--ok)">● ${tr('share_live')}</b>`:`<b>◌ ${tr('share_wait')}</b>`)+(CU.at?` · ${tr('share_last')}: ${CU.at.toLocaleTimeString()} (${tr('share_acc')} ±${CU.acc} m)`:''):(CU.paused?`<b>⏸ ${tr('share_paused')}</b>`:''))+(CU.err?`<div style="color:var(--dg)">${esc(CU.err)}</div>`:'')+`<div style="margin-top:6px">${ck(CU.perm==='granted',tr('chk_perm')+': '+tr('perm_'+(CU.perm||'prompt')))}${ck(!!navigator.wakeLock,tr('chk_wake'))}</div>`}
+function sendPos(p,force){const n=Date.now();if(!force&&n-CU.last<10000)return;CU.last=n;
+crpc('cust_share_location',{p_token:CU.token,p_lat:p.coords.latitude,p_lng:p.coords.longitude,p_speed:p.coords.speed!=null?p.coords.speed*3.6:null}).then(()=>{CU.err='';CU.at=new Date();CU.acc=Math.round(p.coords.accuracy||0);setShareUI()}).catch(x=>{CU.err=emsg(x);if(/TIDAK_ADA_SEWA_AKTIF|SESI_TIDAK_VALID|find the function|permission denied/.test(x.message||''))shareOff(true);else setShareUI()})}
+const wake=()=>{try{navigator.wakeLock?.request('screen').then(w=>{CU.wl=w}).catch(()=>{})}catch{}};
+function shareOn(){if(!navigator.geolocation)return toast(tr('geo_na'),1);CU.sharing=true;CU.paused=false;CU.last=0;CU.err='';CU.at=null;ls('mrp_share','1');setShareUI();wake();
+CU.watch=navigator.geolocation.watchPosition(p=>{CU.err='';sendPos(p)},e=>{CU.err=tr(e.code===1?'geo_denied':e.code===2?'geo_off':'geo_fail');if(e.code===1)shareOff(true);else setShareUI()},{enableHighAccuracy:true,maximumAge:5000,timeout:30000});
+geoPerm().then(q=>{if(q){CU.perm=q.state;q.onchange=()=>{CU.perm=q.state;setShareUI()};setShareUI()}})}
+function shareOff(keep,byUser){if(CU.watch!=null)navigator.geolocation.clearWatch(CU.watch);CU.watch=null;CU.sharing=false;try{CU.wl?.release()}catch{}CU.wl=null;if(byUser){ls('mrp_share','0');CU.paused=false}else if(ls('mrp_share')==='1')CU.paused=true;if(!keep)CU.err='';setShareUI()}
+function autoShare(has){if(!has||CU.sharing||CU.auto||ls('mrp_share')!=='1')return;CU.auto=true;geoPerm().then(q=>{CU.perm=q&&q.state;if(q&&q.state==='granted')shareOn();else{CU.paused=true;setShareUI()}})}
+const resumePos=()=>{if(!CU.sharing||!navigator.geolocation)return;wake();navigator.geolocation.getCurrentPosition(p=>sendPos(p,true),()=>{},{enableHighAccuracy:true,timeout:15000,maximumAge:0})};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')resumePos()});addEventListener('online',resumePos);
 setInterval(async()=>{if(S.scr!=='portal'||!CU.token)return;try{CU.d=await crpc('cust_me',{p_token:CU.token});if(CU.sharing&&!CU.d.rentals.some(r=>r.status==='aktif'))shareOff();drawPortal()}catch{}},30000);
 // ----- GPS: sumber alat + ponsel penyewa, penyegaran otomatis -----
 let LG=null,tk=0;
-const gpsTbl=()=>{const g=S.d.gps,st=d=>!d.tracking?`<span class="b gy">${tr('g_idle')}</span>`:d.last_lat==null?`<span class="mu">${tr('g_none')}</span>`:bd(Date.now()-new Date(d.last_seen)<6e5?'online':'offline');
-return tbl(['plate','g_dev','g_renter','g_src','status','g_last','g_pos','g_speed',''],g.map(d=>[esc(d.plate_number),esc(d.device_id),esc(d.renter_name||'-'),tr('g_src_'+(d.kind||'tracker')),st(d),d.tracking&&d.last_ts?fd(d.last_ts):'-',d.last_lat!=null?`${(+d.last_lat).toFixed(5)}, ${(+d.last_lng).toFixed(5)}`:'-',d.last_speed!=null?Math.round(d.last_speed)+' km/h':'-',(d.tracking?bt('gHist',d.id,'g_hist')+' ':'')+(d.kind==='phone'?'':bt('gDel',d.id,'delete','dg'))]))};
+const fresh=d=>d.last_seen&&Date.now()-new Date(d.last_seen)<(d.kind==='phone'?18e4:6e5);
+const ago=t=>{const x=Math.max(0,Math.round((Date.now()-new Date(t))/1000));return x<60?x+' '+tr('u_s'):x<3600?Math.round(x/60)+' '+tr('u_m'):Math.round(x/3600)+' '+tr('u_h')};
+const gpsTbl=()=>{const g=S.d.gps,st=d=>!d.tracking?`<span class="b gy">${tr('g_idle')}</span>`:d.last_lat==null?`<span class="mu">${tr('g_none')}</span>`:fresh(d)?bd('online'):`<span class="b r" title="${esc(tr('g_stale_note'))}">${tr('s_offline')}</span>`;
+return tbl(['plate','g_dev','g_renter','g_src','status','g_last','g_pos','g_speed',''],g.map(d=>[esc(d.plate_number),esc(d.device_id),esc(d.renter_name||'-'),tr('g_src_'+(d.kind||'tracker')),st(d),d.tracking&&d.last_ts?fd(d.last_ts)+` <span class="mu">(${ago(d.last_seen)} ${tr('ago')})</span>`:'-',d.last_lat!=null?`${(+d.last_lat).toFixed(5)}, ${(+d.last_lng).toFixed(5)}`:'-',d.last_speed!=null?Math.round(d.last_speed)+' km/h':'-',(d.last_lat!=null?bt('gFocus',d.id,'g_focus')+' ':'')+(d.tracking?bt('gHist',d.id,'g_hist')+' ':'')+(d.kind==='phone'?'':bt('gDel',d.id,'delete','dg'))]))};
 Object.assign(V,{gps(){const ep=DEMO?'(demo)':SUPABASE_URL+'/rest/v1/rpc/gps_ingest';
-return head(`<button class="btn" data-a="gPurge">${tr('g_purge')}</button> <button class="btn ac" data-a="gAdd">+ ${tr('g_add')}</button>`)+`<p class="mu" style="margin:0 0 6px">🔒 ${tr('g_policy')}</p><p class="mu" style="margin:0 0 10px">💡 ${tr('g_tip')}</p><div class="card" style="padding:0;overflow:hidden;margin-bottom:12px"><div id="gmap" style="height:360px"></div></div><div id="gtbl">${gpsTbl()}</div><p class="mu">${tr('g_ep')}: <code>${esc(ep)}</code><br>JSON: p_device, p_key, p_lat, p_lng, p_speed, p_ts</p>`}});
-function drawMarkers(fit){const LL=window.L;if(!MAP||!LL)return;if(LG)LG.clearLayers();else LG=LL.layerGroup().addTo(MAP);const pts=S.d.gps.filter(d=>d.last_lat!=null);
-pts.forEach(d=>LL.circleMarker([d.last_lat,d.last_lng],{radius:d.kind==='phone'?8:10,color:'#fff',weight:3,fillColor:d.kind==='phone'?'#2563eb':(SC[d.motor_status]||'#dc2626'),fillOpacity:1}).addTo(LG).bindPopup(`<b>${esc(d.plate_number)}</b><br>${esc(d.brand+' '+d.model)}${d.renter_name?'<br>'+esc(d.renter_name):''}<br>${tr('g_src_'+(d.kind||'tracker'))}<br>${Math.round(d.last_speed||0)} km/h<br>${fd(d.last_ts||d.last_seen)}`));
+return head(`<button class="btn" data-a="gPurge">${tr('g_purge')}</button> <button class="btn ac" data-a="gAdd">+ ${tr('g_add')}</button>`)+`<p class="mu" style="margin:0 0 6px">🔒 ${tr('g_policy')}</p><p class="mu" style="margin:0 0 10px">💡 ${tr('g_tip')}</p><div class="card" style="padding:0;overflow:hidden;margin-bottom:12px"><div id="gmap" style="height:360px"></div></div><div id="gtbl">${gpsTbl()}</div><p class="mu">ℹ️ ${tr('g_stale_note')}</p><p class="mu">${tr('g_ep')}: <code>${esc(ep)}</code><br>JSON: p_device, p_key, p_lat, p_lng, p_speed, p_ts</p>`}});
+const MKS={};
+function drawMarkers(fit){const LL=window.L;if(!MAP||!LL)return;if(!LG)LG=LL.layerGroup().addTo(MAP);const pts=S.d.gps.filter(d=>d.last_lat!=null),ids=new Set(pts.map(d=>d.id));
+Object.keys(MKS).forEach(id=>{if(!ids.has(id)){LG.removeLayer(MKS[id]);delete MKS[id]}});
+pts.forEach(d=>{const st={radius:d.kind==='phone'?8:10,color:'#fff',weight:3,fillColor:!fresh(d)?'#94a3b8':d.kind==='phone'?'#2563eb':(SC[d.motor_status]||'#dc2626'),fillOpacity:1},
+pop=`<b>${esc(d.plate_number)}</b><br>${esc(d.brand+' '+d.model)}${d.renter_name?'<br>'+esc(d.renter_name):''}<br>${tr('g_src_'+(d.kind||'tracker'))}<br>${Math.round(d.last_speed||0)} km/h<br>${fd(d.last_ts||d.last_seen)} (${ago(d.last_seen)} ${tr('ago')})`,m=MKS[d.id];
+if(m){m.setLatLng([d.last_lat,d.last_lng]);m.setStyle(st);m.setPopupContent(pop)}else MKS[d.id]=LL.circleMarker([d.last_lat,d.last_lng],st).addTo(LG).bindPopup(pop)});
 if(fit&&pts.length)MAP.fitBounds(pts.map(d=>[d.last_lat,d.last_lng]),{maxZoom:15,padding:[30,30]})}
-async function initMap2(){const el=$('#gmap');if(!el)return;try{const LL=await leaflet();try{MAP?.remove()}catch{}HL=null;LG=null;MAP=LL.map(el).setView([-2.5,118],5);LL.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(MAP);drawMarkers(true)}catch{el.innerHTML=`<p class="mu" style="padding:16px">Peta gagal dimuat (cek koneksi internet).</p>`}}
+async function initMap2(){const el=$('#gmap');if(!el)return;try{const LL=await leaflet();try{MAP?.remove()}catch{}HL=null;LG=null;Object.keys(MKS).forEach(k=>delete MKS[k]);MAP=LL.map(el).setView([-2.5,118],5);LL.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(MAP);drawMarkers(true)}catch{el.innerHTML=`<p class="mu" style="padding:16px">Peta gagal dimuat (cek koneksi internet).</p>`}}
 POST.gps=initMap2;
 setInterval(async()=>{if(S.view!=='gps'||!S.p||!$('#gtbl'))return;if(!DEMO&&(++tk%3))return;try{S.d.gps=await load('gps');$('#gtbl').innerHTML=gpsTbl();drawMarkers(false)}catch{}},5000);
 const PACT={lm(d){S.lm=d.v;loginUI()},qa:()=>enterDemo('admin'),qk:()=>enterDemo('kasir'),qr:()=>enterDemo('cust'),
-shTog(){CU.sharing?shareOff():shareOn()},pHelp(){wa('Halo Admin, saya '+CU.d.customer.full_name+'.')},
-async cOut(){shareOff();try{if(!DEMO)await crpc('cust_logout',{p_token:CU.token})}catch{}CU.token=null;CU.d=null;ls('mrp_ct','');DEMO=IS_PREVIEW;landing()},
+shTog(){CU.sharing?shareOff(false,true):shareOn()},gFocus(d){const x=S.d.gps.find(y=>y.id===d.id);if(!x||x.last_lat==null||!MAP)return;$('#gmap').scrollIntoView({behavior:'smooth',block:'center'});MAP.setView([x.last_lat,x.last_lng],16);MKS[d.id]?.openPopup()},pHelp(){wa('Halo Admin, saya '+CU.d.customer.full_name+'.')},
+async cOut(){shareOff();try{if(!DEMO)await crpc('cust_logout',{p_token:CU.token})}catch{}CU.token=null;CU.d=null;CU.auto=false;CU.paused=false;ls('mrp_share','0');ls('mrp_ct','');DEMO=IS_PREVIEW;landing()},
 cAcct:d=>{const c=byId('customers',d.id);modal(tr('acct_set')+' · '+c.full_name,[['p_username','username'],['p_password','password','password']],{p_username:c.phone||''},async x=>{await rpc('cust_set_credentials',{p_customer:d.id,p_username:x.p_username.trim(),p_password:x.p_password})},{req:['p_username','p_password'],vd:x=>x.p_username.trim().length>=4&&x.p_password.length>=6?null:'DATA_TIDAK_VALID'})}};
+
+// ===== DASBOR: grafik SVG + detail transaksi (klik untuk melihat) =====
+const dk=d=>d.toLocaleDateString('en-CA'),mkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+const tdt=x=>new Date(x.created_at||x.start_at),live=()=>S.d.rental_transactions.filter(x=>x.status!=='batal');
+const lc=()=>S.lang==='id'?'id-ID':'en-GB',sumBy=(a,f)=>a.reduce((t,x)=>t+Number(f(x)||0),0);
+const nice=m=>{if(m<=0)return 1;const e=Math.pow(10,Math.floor(Math.log10(m))),f=m/e;return(f<=1?1:f<=2?2:f<=5?5:10)*e};
+const shortN=n=>n>=1e6?+(n/1e6).toFixed(1)+(S.lang==='id'?' jt':'M'):n>=1e3?Math.round(n/1e3)+(S.lang==='id'?' rb':'K'):String(Math.round(n));
+const SCOL={tersedia:'#16a34a',sedang_disewa:'#ea580c',booking:'#2563eb',servis:'#64748b',rusak:'#dc2626',tidak_aktif:'#94a3b8'};
+const stOf=x=>x.status==='aktif'&&new Date(x.end_at)<new Date()?'late':x.status;
+const nmOf=(a,id,k)=>a.find(x=>x.id===id)?.[k]||'-';
+const gridSvg=(max,L,R,W,Y)=>[0,1,2,3,4].map(i=>{const v=max*i/4,y=Y(v);return`<line class="gl" x1="${L}" x2="${W-R}" y1="${y}" y2="${y}"/><text class="ax" x="${L-6}" y="${y+3}" text-anchor="end">${shortN(v)}</text>`}).join('');
+function areaSvg(pts,pre){const W=420,H=200,L=46,R=10,T=12,B=26,max=nice(Math.max(...pts.map(p=>p.v),1)),X=i=>L+(pts.length>1?i*(W-L-R)/(pts.length-1):0),Y=v=>T+(H-T-B)*(1-v/max);
+const line=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.v).toFixed(1)).join(' '),area=line+` L${X(pts.length-1)} ${Y(0)} L${X(0)} ${Y(0)} Z`;
+const dots=pts.map((p,i)=>`<g class="pt" data-a="dd" data-k="${pre}:${p.k}"><circle class="hit" cx="${X(i)}" cy="${Y(p.v)}" r="14"/><circle class="dot" cx="${X(i)}" cy="${Y(p.v)}" r="3.5"/><title>${esc(p.t)}: ${rp(p.v)}</title></g>`).join('');
+const lab=pts.map((p,i)=>i%2===(pts.length-1)%2?`<text class="ax" x="${X(i)}" y="${H-8}" text-anchor="middle">${p.l}</text>`:'').join('');
+return`<svg class="ch" viewBox="0 0 ${W} ${H}" role="img"><defs><linearGradient id="mrpga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f9b93" stop-opacity=".35"/><stop offset="1" stop-color="#0f9b93" stop-opacity="0"/></linearGradient></defs>${gridSvg(max,L,R,W,Y)}<path d="${area}" fill="url(#mrpga)"/><path class="ln" d="${line}"/>${dots}${lab}</svg>`}
+function barSvg(gs,pre,cols){const W=420,H=200,L=46,R=10,T=12,B=26,ns=cols.length,max=nice(Math.max(...gs.flatMap(g=>g.v),1)),Y=v=>T+(H-T-B)*(1-v/max),gw=(W-L-R)/gs.length,bw=Math.max(4,Math.min(20,gw/(ns+.8))),gap=2;
+const bars=gs.map((g,i)=>{const cx=L+i*gw+gw/2,x0=cx-(ns*bw+(ns-1)*gap)/2;return`<g class="bar" data-a="dd" data-k="${pre}:${g.k}"><rect class="hit" x="${L+i*gw}" y="${T}" width="${gw}" height="${H-T-B}"/>${g.v.map((v,j)=>`<rect x="${x0+j*(bw+gap)}" y="${Y(v)}" width="${bw}" height="${Math.max(0,Y(0)-Y(v))}" rx="3" fill="${cols[j]}"/>`).join('')}<text class="ax" x="${cx}" y="${H-8}" text-anchor="middle">${g.l}</text><title>${esc(g.t)}: ${g.v.map(v=>rp(v)).join(' / ')}</title></g>`}).join('');
+return`<svg class="ch" viewBox="0 0 ${W} ${H}" role="img">${gridSvg(max,L,R,W,Y)}${bars}</svg>`}
+function donutSvg(segs,total){const r=44,c=2*Math.PI*r;let off=0;
+const arcs=segs.filter(x=>x.v>0).map(x=>{const len=c*x.v/total,o=`<circle class="seg" data-a="dd" data-k="status:${x.k}" cx="60" cy="60" r="${r}" fill="none" stroke="${x.c}" stroke-width="16" stroke-dasharray="${len} ${c-len}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"><title>${esc(x.l)}: ${x.v}</title></circle>`;off+=len;return o}).join('');
+return`<svg class="dn" viewBox="0 0 120 120"><circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--bd)" stroke-width="16"/>${arcs}<text x="60" y="62" text-anchor="middle" class="dnn">${total}</text><text x="60" y="76" text-anchor="middle" class="ax">${tr('total_motor')}</text></svg>`}
+const hbars=(items,pre)=>items.length?items.map(it=>`<div class="hb" data-a="dd" data-k="${pre}:${it.k}"><div class="hl"><span>${esc(it.l)}</span><b>${esc(it.t)}</b></div><div class="ht"><i style="width:${Math.max(3,it.p)}%;background:${it.c||'var(--ac)'}"></i></div></div>`).join(''):`<div class="mu">${tr('none')}</div>`;
+function utilOf(){const now=Date.now(),from=now-30*864e5,RT=live();return S.d.motorcycles.map(m=>{let h=0;RT.filter(x=>x.motorcycle_id===m.id).forEach(x=>{const a=Math.max(new Date(x.start_at).getTime(),from),b=Math.min(new Date(x.returned_at||x.end_at).getTime(),now);if(b>a)h+=(b-a)/36e5});return{m,p:Math.min(100,Math.round(h/720*100))}}).sort((a,b)=>b.p-a.p)}
+Object.assign(NEED,{dashboard:['motorcycles','customers','rental_transactions','service_records']});
+Object.assign(V,{dashboard(){const ad=S.p.role==='admin',m=S.d.motorcycles,c=S.d.customers,RT=live(),sv=S.d.service_records,now=new Date(),td=dk(now),mo=mkey(now),svm=x=>String(x.service_date).slice(0,7);
+const incT=sumBy(RT.filter(x=>dk(tdt(x))===td),x=>x.paid_amount),incM=sumBy(RT.filter(x=>mkey(tdt(x))===mo),x=>x.paid_amount),rec=sumBy(RT,x=>x.total_amount-x.paid_amount),svM=sumBy(sv.filter(x=>svm(x)===mo),x=>x.total_cost),prof=incM-svM;
+const cards=[['total_motor',m.length],['available',m.filter(x=>x.status==='tersedia').length],['rented',m.filter(x=>x.status==='sedang_disewa').length],['cust_n',c.length],['active_r',RT.filter(x=>x.status==='aktif').length],['late_r',RT.filter(x=>x.status==='aktif'&&new Date(x.end_at)<now).length],['inc_today',rp(incT)],...(ad?[['inc_month',rp(incM)],['receivable',rp(rec)],['svc_month',rp(svM)],['profit',rp(prof),prof<0?'var(--dg)':'var(--ok)']]:[])];
+const cardH=([k,v,col])=>`<div class="card stc" data-a="dd" data-k="card:${k}"><div class="mu">${tr(k)}</div><div class="num"${col?` style="color:${col}"`:''}>${v}</div></div>`;
+const days=[...Array(14)].map((_,i)=>{const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-13+i);return{k:dk(d),l:d.getDate(),t:d.toLocaleDateString(lc(),{day:'numeric',month:'short'}),v:0}});
+RT.forEach(x=>{const o=days.find(y=>y.k===dk(tdt(x)));if(o)o.v+=Number(x.paid_amount||0)});
+const months=n=>[...Array(n)].map((_,i)=>{const d=new Date(now.getFullYear(),now.getMonth()-(n-1)+i,1);return{k:mkey(d),l:d.toLocaleDateString(lc(),{month:'short'}),t:d.toLocaleDateString(lc(),{month:'long',year:'numeric'}),rev:0,cost:0}});
+const fill=a=>{RT.forEach(x=>{const o=a.find(y=>y.k===mkey(tdt(x)));if(o)o.rev+=Number(x.paid_amount||0)});sv.forEach(x=>{const o=a.find(y=>y.k===svm(x));if(o)o.cost+=Number(x.total_cost||0)});return a};
+const m12=fill(months(12)),m6=fill(months(6));
+const segs=Object.keys(SCOL).map(k=>({k,l:tr('s_'+k),v:m.filter(x=>x.status===k).length,c:SCOL[k]}));
+const cnt={};RT.forEach(x=>{cnt[x.motorcycle_id]=(cnt[x.motorcycle_id]||0)+1});
+const topAll=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5),tmax=topAll[0]?.[1]||1;
+const top=topAll.map(([id,n])=>({k:id,l:nmOf(m,id,'plate_number')+' · '+nmOf(m,id,'brand')+' '+nmOf(m,id,'model'),t:n+' '+tr('n_rent'),p:n/tmax*100}));
+const ut=utilOf().slice(0,6).map(u=>({k:u.m.id,l:u.m.plate_number+' · '+u.m.brand+' '+u.m.model,t:u.p+'%',p:u.p,c:u.p>=70?'#16a34a':u.p>=30?'var(--ac)':'#94a3b8'}));
+const ch=(t,b,cls='',extra='')=>`<div class="card ${cls}"><div class="chh"><b>${t}</b>${extra}</div>${b}</div>`;
+const lg=`<div class="chips" style="margin-bottom:6px"><span><i style="width:12px;height:12px;border-radius:3px;background:#0f9b93;display:inline-block"></i>${tr('leg_rev')}</span><span><i style="width:12px;height:12px;border-radius:3px;background:#f25c3f;display:inline-block"></i>${tr('leg_cost')}</span></div>`;
+const donut=ch(tr('ch_status'),m.length?`<div class="dnl">${donutSvg(segs,m.length)}<div>${segs.map(x=>`<div class="dli" data-a="dd" data-k="status:${x.k}"><i style="background:${x.c}"></i>${esc(x.l)} <b>${x.v}</b></div>`).join('')}</div></div>`:`<div class="mu">${tr('none')}</div>`);
+const topC=ch(tr('ch_top'),hbars(top,'motor')),utC=ch(tr('ch_util'),hbars(ut,'util'));
+return`<p class="mu" style="margin:0 0 10px">👆 ${tr('dd_hint')}</p><div class="gr">${cards.map(cardH).join('')}</div><div class="dg">`+
+(ad?ch(tr('ch_daily'),areaSvg(days,'day')+`<div class="mu">${tr('rev_note')}</div>`,'w2')+donut+ch(tr('ch_cost'),lg+barSvg(m6.map(x=>({k:x.k,l:x.l,t:x.t,v:[x.rev,x.cost]})),'month',['#0f9b93','#f25c3f']),'w2')+topC+ch(tr('ch_monthly'),barSvg(m12.map(x=>({k:x.k,l:x.l,t:x.t,v:[x.rev]})),'month',['#0f9b93']),'w2')+utC:donut+topC+utC)+`</div>`}});
+// ----- detail transaksi (klik kartu / grafik) -----
+const DD={el:null,stack:[]};
+const miniCards=a=>`<div class="gr mn" style="margin:6px 0 10px">${a.map(([k,v])=>`<div class="card"><div class="mu">${tr(k)}</div><div class="num">${esc(v)}</div></div>`).join('')}</div>`;
+const fds=t=>new Date(t).toLocaleString(lc(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const ddTable=(h,rows)=>rows.length?`<div class="tw ddt"><table><thead><tr>${h.map(x=>`<th>${tr(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr${r.k?` class="ckr" data-a="dd" data-k="${r.k}"`:''}>${r.c.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<p class="mu">${tr('dd_none')}</p>`;
+const trxRow=x=>({k:'trx:'+x.id,c:[esc(x.trx_no),esc(nmOf(S.d.customers,x.customer_id,'full_name')),esc(nmOf(S.d.motorcycles,x.motorcycle_id,'plate_number')),fds(x.start_at)+' → '+fds(x.end_at),rp(x.total_amount),rp(x.paid_amount),rp(x.total_amount-x.paid_amount),bd(stOf(x))]});
+const motorRow=m=>{const r=S.d.rental_transactions.find(x=>x.motorcycle_id===m.id&&x.status==='aktif');return{k:'motor:'+m.id,c:[esc(m.plate_number),esc(m.brand+' '+m.model),bd(m.status),rp(m.price_day),esc(r?nmOf(S.d.customers,r.customer_id,'full_name'):'-')]}};
+const custRow=c=>{const l=live().filter(x=>x.customer_id===c.id),t=sumBy(l,x=>x.total_amount),p=sumBy(l,x=>x.paid_amount);return{k:'cust:'+c.id,c:[esc(c.full_name),esc(c.phone),l.length,rp(t),rp(p),rp(t-p)]}};
+const svcRow=x=>({c:[esc(x.service_date),esc(nmOf(S.d.motorcycles,x.motorcycle_id,'plate_number')),tr('cat_'+x.category),rp(x.total_cost),bd(x.status)]});
+function ddData(k){const i=k.indexOf(':'),t=k.slice(0,i),v=k.slice(i+1),m=S.d.motorcycles,c=S.d.customers,RT=live(),sv=S.d.service_records,now=new Date(),mo=mkey(now),td=dk(now),svm=x=>String(x.service_date).slice(0,7),
+T=(h,l)=>({type:'trx',h,l}),MT=(h,l)=>({type:'motor',h,l}),SV=(h,l)=>({type:'svc',h,l}),CU=(h,l)=>({type:'cust',h,l});
+if(t==='card'){const o={total_motor:()=>[MT('',m)],available:()=>[MT('',m.filter(x=>x.status==='tersedia'))],rented:()=>[MT('',m.filter(x=>x.status==='sedang_disewa'))],cust_n:()=>[CU('',c)],
+active_r:()=>[T('',RT.filter(x=>x.status==='aktif'))],late_r:()=>[T('',RT.filter(x=>x.status==='aktif'&&new Date(x.end_at)<now))],inc_today:()=>[T('',RT.filter(x=>dk(tdt(x))===td))],
+inc_month:()=>[T('',RT.filter(x=>mkey(tdt(x))===mo))],receivable:()=>[T('',RT.filter(x=>x.total_amount>x.paid_amount))],svc_month:()=>[SV('',sv.filter(x=>svm(x)===mo))],
+profit:()=>[T(tr('rentals'),RT.filter(x=>mkey(tdt(x))===mo)),SV(tr('service'),sv.filter(x=>svm(x)===mo))]};return{title:tr(v),sections:o[v]?o[v]():[]}}
+if(t==='day')return{title:new Date(v+'T12:00:00').toLocaleDateString(lc(),{dateStyle:'full'}),sections:[T('',RT.filter(x=>dk(tdt(x))===v))]};
+if(t==='month'){const[y,mm]=v.split('-');return{title:new Date(+y,+mm-1,1).toLocaleDateString(lc(),{month:'long',year:'numeric'}),sections:[T(tr('rentals'),RT.filter(x=>mkey(tdt(x))===v)),SV(tr('service'),sv.filter(x=>svm(x)===v))]}}
+if(t==='status')return{title:tr('s_'+v),sections:[MT('',m.filter(x=>x.status===v))]};
+if(t==='motor')return{title:nmOf(m,v,'plate_number')+' · '+nmOf(m,v,'brand')+' '+nmOf(m,v,'model'),sections:[T('',RT.filter(x=>x.motorcycle_id===v))]};
+if(t==='util')return{title:nmOf(m,v,'plate_number')+' · '+tr('ch_util'),sections:[T('',RT.filter(x=>x.motorcycle_id===v&&new Date(x.returned_at||x.end_at)>now-30*864e5&&new Date(x.start_at)<now))]};
+if(t==='cust')return{title:nmOf(c,v,'full_name'),sections:[T('',RT.filter(x=>x.customer_id===v))]};
+return{title:'-',sections:[]}}
+const ddBody=d=>d.sections.map(s=>{const l=s.l,h=s.h?`<h4 style="margin:12px 0 4px">${esc(s.h)}</h4>`:'';
+if(s.type==='trx'){const tt=sumBy(l,x=>x.total_amount),pp=sumBy(l,x=>x.paid_amount);return h+miniCards([['cnt_trx',l.length],['total',rp(tt)],['paid',rp(pp)],['remain',rp(tt-pp)]])+ddTable(['trx','customer','motor','period','total','paid','remain','status'],l.map(trxRow))}
+if(s.type==='motor')return h+miniCards([['motors',l.length]])+ddTable(['plate','motor','status','p_day','g_renter'],l.map(motorRow));
+if(s.type==='cust')return h+miniCards([['cust_n',l.length]])+ddTable(['full_name','phone','cnt_trx','total','paid','remain'],l.map(custRow));
+return h+miniCards([['service',l.length],['sv_total',rp(sumBy(l,x=>x.total_cost))]])+ddTable(['sv_date','motor','sv_cat','sv_total','status'],l.map(svcRow))}).join('');
+function trxDetail(id){const x=S.d.rental_transactions.find(y=>y.id===id);if(!x)return{title:'-',html:''};
+const cu=S.d.customers.find(y=>y.id===x.customer_id),mo=S.d.motorcycles.find(y=>y.id===x.motorcycle_id),h=(new Date(x.end_at)-new Date(x.start_at))/36e5,fine=Number(x.late_fee||0),disc=Number(x.discount||0),sub=Number(x.total_amount)-fine+disc,rem=Number(x.total_amount)-Number(x.paid_amount),
+lk=(k,t)=>`<a class="lk2" data-a="dd" data-k="${k}">${esc(t)}</a>`;
+return{title:x.trx_no,html:row('status',bd(stOf(x))+' '+bd(x.payment_status))+row('customer',lk('cust:'+x.customer_id,cu?.full_name||'-'))+row('motor',lk('motor:'+x.motorcycle_id,(mo?.plate_number||'-')+' · '+(mo?.brand||'')+' '+(mo?.model||'')))+row('start',fd(x.start_at))+row('end',fd(x.end_at))+row('dd_dur',h<24?Math.ceil(h)+' '+tr('dur_h'):Math.ceil(h/24)+' '+tr('dur_d'))+row('dd_subtotal',rp(sub))+(disc?row('discount','- '+rp(disc)):'')+(fine?row('dd_fine',rp(fine)):'')+row('total',rp(x.total_amount))+row('deposit',rp(x.deposit))+row('paid',rp(x.paid_amount))+row('remain',`<span style="color:${rem>0?'var(--dg)':'var(--ok)'}">${rp(rem)}</span>`)+row('method',x.payment_method?tr(x.payment_method):'-')+(x.notes?row('notes',esc(x.notes)):'')+`<div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="btn" data-a="ddGo" data-v="rentals">${tr('dd_open')}</button></div>`}}
+function ddClose(){DD.el?.remove();DD.el=null;DD.stack=[]}
+function ddRender(){const k=DD.stack[DD.stack.length-1];if(!k)return ddClose();let t,b;
+if(k.startsWith('trx:')){const x=trxDetail(k.slice(4));t=x.title;b=x.html}else{const d=ddData(k);t=d.title;b=ddBody(d)}
+if(!DD.el){DD.el=document.createElement('div');DD.el.className='mo';DD.el.onclick=e=>{if(e.target===DD.el)ddClose()};A.append(DD.el)}
+DD.el.innerHTML=`<div class="card mf" style="max-width:920px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">${DD.stack.length>1?`<button class="btn sm" data-a="ddBack">← ${tr('dd_back')}</button>`:''}<h3 style="margin:0;flex:1">${esc(t)}</h3><button class="btn sm" data-a="ddX">✕</button></div>${b}</div>`}
+const DACT={dd(d){DD.stack.push(d.k);ddRender()},ddBack(){DD.stack.pop();ddRender()},ddX:ddClose,ddGo(d){ddClose();go(d.v)}};
 
 // ===== Instal PWA =====
 Object.assign(IC,{dl:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>'});
@@ -577,7 +708,7 @@ const quick=async r=>{S.p=r==='admin'?M.profiles[0]:{id:'pk',full_name:'Kasir De
 const del=async(t,id)=>{if(!confirm(tr('confirm')))return;try{await rm(t,id);toast(tr('saved'));render()}catch(e){toast(emsg(e),1)}};
 const act=async(id,a)=>{if(!confirm(tr('confirm')))return;try{await rpc('rental_action',{p_id:id,p_action:a});toast(tr('saved'));render()}catch(e){toast(emsg(e),1)}};
 const staff=async(id,st)=>{try{await rpc('set_staff',{p_id:id,p_role:byId('profiles',id).role,p_status:st});render()}catch(e){toast(emsg(e),1)}};
-const ACT={...LACT,...XACT,...XACT2,...PACT,...IACT,go:d=>go(d.v),lg(){S.lang=S.lang==='id'?'en':'id';ls('mrp_l',S.lang);if(!DEMO&&S.p)sb.rpc('set_language',{p_lang:S.lang});S.p?shell():S.scr==='login'?loginUI():S.scr==='portal'?drawPortal():landing()},
+const ACT={...LACT,...XACT,...XACT2,...PACT,...IACT,...DACT,go:d=>go(d.v),lg(){S.lang=S.lang==='id'?'en':'id';ls('mrp_l',S.lang);if(!DEMO&&S.p)sb.rpc('set_language',{p_lang:S.lang});S.p?shell():S.scr==='login'?loginUI():S.scr==='portal'?drawPortal():landing()},
 th(){R.classList.toggle('dark');ls('mrp_t',R.classList.contains('dark')?'d':'l')},
 out:async()=>{if(!DEMO)await sb.auth.signOut();S.p=null;S.d={};DEMO=IS_PREVIEW;landing()},
 sw(){S.reg=S.reg?0:1;loginUI()},
